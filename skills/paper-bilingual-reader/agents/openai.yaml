@@ -1,4 +1,4 @@
 interface:
   display_name: "论文双语阅读器"
-  short_description: "用 MinerU 解析论文，制作逐句联动的双语对照网页"
+  short_description: "用 MinerU 或 PDF 文本层解析论文，制作逐句联动的双语对照网页"
   default_prompt: "用 $paper-bilingual-reader 把这篇论文制作成离线中英对照网页。"
