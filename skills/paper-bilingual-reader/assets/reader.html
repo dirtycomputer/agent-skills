@@ -118,6 +118,7 @@ function appendBlock(parent,block){
     img.loading="lazy"
     img.src=block.src
     figure.append(img)
+    if(block.width){figure.style.width=block.width+"%";figure.style.marginLeft="auto";figure.style.marginRight="auto"}
     parent.append(figure)
     return
   }

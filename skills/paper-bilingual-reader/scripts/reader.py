@@ -197,6 +197,10 @@ def row_payload(page, row, next_y, glyphs, scale, over):
             rects = rect_list(row.get("rects", [list(crop)]), page)
             over.append({"id": sentence, "r": rects, "text": label})
             result["sentence"] = sentence
+        if "width" in row:
+            width = row["width"]
+            if isinstance(width, (int, float)) and 5 <= width <= 100:
+                result["width"] = round(float(width), 2)
         return result
     if kind not in BLOCK_KINDS:
         raise ValueError(f"未知块类型 {kind!r}")
