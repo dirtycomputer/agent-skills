@@ -7,6 +7,7 @@
 | 技能 | 用途 | 入口 |
 | --- | --- | --- |
 | `llm-paper-screening` | 广泛检索、筛选和排序 LLM / Agent RL 研究，核查证据，并规划迁移与最小验证 | [SKILL.md](skills/llm-paper-screening/SKILL.md) |
+| `paper-bilingual-reader` | 用 MinerU 解析论文，生成保留原始 PDF 版式、支持逐句联动高亮的离线中英对照网页 | [SKILL.md](skills/paper-bilingual-reader/SKILL.md) |
 
 `llm-paper-screening` 包含 [从论文筛选到最小验证](skills/llm-paper-screening/references/transfer.md)。两个文件均来自用户提供的原文，仅整理 Markdown 转义、换行与元数据格式。
 

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>论文双语对照</title>
+<style>
+:root{color-scheme:light;--ink:#202b3c;--muted:#55657a;--rule:#d6dfe7;--canvas:#e9eff4;--nav:#142437;--hit:#ffe181;--paper:#fff;--top:114px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit}
+button,select{font:inherit}
+header{position:sticky;top:0;z-index:9;background:var(--nav);color:#f8fbff;box-shadow:0 2px 12px #14243725}
+.bar,.labels{max-width:1570px;margin:auto;padding:12px clamp(12px,2.2vw,30px);display:flex;align-items:center;gap:24px;justify-content:space-between}
+h1{font-size:clamp(17px,2.4vw,25px);line-height:1.18;letter-spacing:.015em;margin:0}
+.brand .meta{font-size:.75rem;color:#bfd0de;margin-top:6px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.controls select,.controls a{border:1px solid #5c7188;border-radius:6px;color:#fff;background:#25394f;padding:5px 10px;font-size:.86rem;text-decoration:none}
+.controls option{color:#142437;background:white}
+.controls a:hover,.controls select:hover{background:#35516e}
+.guide{background:#f5f8fb;color:#415269;border-bottom:1px solid var(--rule);font-size:13px}
+.labels{padding-top:5px;padding-bottom:5px;justify-content:flex-start;flex-wrap:wrap;gap:6px 18px}
+.labels b{font-weight:650}
+main{padding:24px clamp(12px,2.2vw,30px) 54px;max-width:1570px;margin:auto}
+.pair{scroll-margin-top:var(--top);margin:0 0 24px;border:1px solid var(--rule);background:var(--paper);border-radius:9px;overflow:hidden;box-shadow:0 2px 12px #1d344611}
+.page-heading{background:#f5f8fb;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;color:var(--muted);font-size:.83rem;line-height:1.35}
+.page-heading div{padding:8px 16px}
+.page-heading div+div{border-left:1px solid var(--rule)}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;container-type:inline-size}
+.original{position:relative;background:#fff;isolation:isolate}
+.original img{display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+.original .region{position:absolute;border-radius:2px;cursor:default;outline:none}
+.original .region.active{background:#ffda518a;box-shadow:inset 0 0 0 1px #ae7a2b45;mix-blend-mode:multiply}
+.original .region:focus-visible{outline:1px solid #856124;outline-offset:-1px}
+.translation{min-width:0;border-left:1px solid var(--rule);font:clamp(.75rem,.92vw,.87rem)/1.56 "Noto Serif SC","Songti SC","STSong",Georgia,serif;overflow-wrap:anywhere}
+.translation-row{min-block-size:var(--source-height);padding-inline:8.6%}
+.unaligned .translation-row:not(:empty){padding-bottom:.55em}
+.translation h2{font-size:1.18em;line-height:1.33;margin:0;padding:0 0 .25em;letter-spacing:.015em}
+.translation h2:first-child{margin-top:0}
+.translation p{margin:0;padding:0 0 .48em}
+.translation .caption{font-size:.94em;line-height:1.54;color:#314158}
+.translation .algorithm-line{font: .82em/1.44 system-ui,sans-serif;color:#354761;padding:0 .52em .13em;border-left:2px solid #afbdca}
+.translation .code{border-left:2px solid #afbdca;padding:0 .72em .4em;font-size:.9em}
+.translation .sentence{border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone;scroll-margin-top:calc(var(--top) + 12px);outline:none}
+.translation .sentence.active{background:#ffe9a6;box-shadow:0 0 0 1px #efd17e}
+.translation .sentence:focus-visible{outline:1px solid #856124;outline-offset:2px}
+.asset{margin:0 0 0 10.3%;width:79.7%;position:relative;isolation:isolate}
+.asset img{width:100%;display:block;height:auto}
+.asset[data-sentence].active::after{content:"";position:absolute;inset:0;background:#ffda5166;mix-blend-mode:multiply;pointer-events:none}
+.asset[data-sentence]:focus-visible{outline:1px solid #856124}
+.asset.compact{width:115px;margin:0 0 0 auto}
+.toc{margin:0 0 1.2em}
+.toc h2{margin-bottom:.6em}
+.toc a{display:flex;gap:12px;justify-content:space-between;align-items:baseline;text-decoration:none;border-bottom:1px dotted #c9d3dc;padding:2px 0;font-size:.9em}
+.toc a:hover{text-decoration:underline}
+.translation [id^=b]{scroll-margin-top:calc(var(--top) + 16px)}
+@media(max-width:770px){:root{--top:145px}.bar{flex-wrap:wrap;gap:8px;padding-top:9px;padding-bottom:9px}.brand .meta{display:none}.controls{gap:8px}.labels{gap:2px 10px}.pair{overflow-x:auto}.page-heading,.columns{min-width:720px}.translation-row{padding-inline:6%}.pair{border-radius:5px}main{padding-top:13px}}
+@media print{header{position:static}.controls,.guide{display:none}main{padding:0}.pair{break-inside:avoid;box-shadow:none;margin:0 0 10px}.translation{font-size:10px}.original .region{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><h1 id="book-title"></h1><div class="meta" id="book-meta"></div></div>
+    <nav class="controls" aria-label="论文导航">
+      <select id="chapter" aria-label="跳至章节"><option value="">跳至章节</option></select>
+      <select id="page" aria-label="跳至页码"><option value="">跳至页码</option></select>
+      <a id="source-link" target="_blank" rel="noopener noreferrer">原始 PDF</a>
+    </nav>
+  </div>
+  <div class="guide"><div class="labels"><b>原文 / 中文译文</b><span>悬停逐句高亮 · 点击固定 · Esc 清除</span></div></div>
+</header>
+<main id="reader"></main>
+<script id="article" type="application/json">%%DATA%%</script>
+<script>
+const data=JSON.parse(document.getElementById("article").textContent)
+const reader=document.getElementById("reader")
+document.title=data.title+" · 双语对照"
+document.documentElement.lang=data.targetLang
+document.getElementById("book-title").textContent=data.title
+document.getElementById("book-meta").textContent=data.meta || data.pages.length+" 页"
+const sourceLink=document.getElementById("source-link")
+if(data.sourceUrl){sourceLink.href=data.sourceUrl}else{sourceLink.remove()}
+const pageNav=document.getElementById("page")
+const chapter=document.getElementById("chapter")
+const highlights=new Map()
+let current=null
+let pinned=null
+let hovered=null
+let focused=null
+const node=(tag,cls,content)=>{
+  const element=document.createElement(tag)
+  if(cls) element.className=cls
+  if(content) element.textContent=content
+  return element
+}
+function register(element,id){ 
+  element.dataset.sentence=id
+  if(!highlights.has(id)) highlights.set(id,[])
+  highlights.get(id).push(element)
+}
+function show(id){
+  if(id===current)return
+  for(const element of highlights.get(current)||[]) element.classList.remove("active")
+  current=id
+  for(const element of highlights.get(current)||[]) element.classList.add("active")
+}
+function appendBlock(parent,block){
+  if(block.kind==="asset"){
+    const figure=node("figure",block.compact?"asset compact":"asset")
+    if(block.sentence){
+      register(figure,block.sentence)
+      figure.tabIndex=0
+      figure.setAttribute("aria-label",block.label)
+    }
+    const img=node("img")
+    img.alt=block.label
+    img.loading="lazy"
+    img.src=block.src
+    figure.append(img)
+    parent.append(figure)
+    return
+  }
+  if(block.kind==="toc"){
+    const toc=node("nav","toc")
+    toc.append(node("h2",null,block.continued?"附录目录（续）":"附录目录"))
+    for(const [label,page,target] of block.items){
+      const link=node("a")
+      link.href="#"+target
+      link.append(node("span",null,label),node("span",null,String(page)))
+      toc.append(link)
+    }
+    parent.append(toc)
+    return
+  }
+  const style=block.kind
+  const el=node(block.kind==="heading"?"h2":"p",style)
+  el.id=block.id
+  for(const part of block.parts){
+    const s=node("span","sentence",part.zh)
+    s.tabIndex=0
+    register(s,part.id)
+    el.append(s)
+  }
+  parent.append(el)
+}
+const focusableSource=new Set()
+function originalPage(page,pageNumber){
+  const original=node("div","original")
+  original.lang=data.sourceLang
+  original.style.aspectRatio=page.width+" / "+page.height
+  const raster=node("img")
+  raster.alt="原始 PDF，第 "+pageNumber+" 页"
+  raster.loading=pageNumber===1?"eager":"lazy"
+  raster.src=page.src
+  original.append(raster)
+  for(const group of page.over){
+    for(const [x0,y0,x1,y1] of group.r){
+      const region=node("span","region")
+      region.style.left=(x0/page.width*100)+"%"
+      region.style.width=((x1-x0)/page.width*100)+"%"
+      region.style.top=(y0/page.height*100)+"%"
+      region.style.height=((y1-y0)/page.height*100)+"%"
+      if(!focusableSource.has(group.id)){
+        focusableSource.add(group.id)
+        region.tabIndex=0
+        region.setAttribute("role","button")
+        region.setAttribute("aria-label",group.text)
+      }else region.setAttribute("aria-hidden","true")
+      register(region,group.id)
+      original.append(region)
+    }
+  }
+  return original
+}
+const boundary=block=>Math.max(block.y-1,0)
+function translationPage(page,pageNumber){
+  const {rows}=page
+  const aligned=page.alignRows
+  const unit=aligned?50/page.width:0
+  const translation=node("article",aligned?"translation":"translation unaligned")
+  translation.lang=data.targetLang
+  translation.setAttribute("aria-label","第 "+pageNumber+" 页译文")
+  const leading=node("div","translation-row")
+  leading.setAttribute("aria-hidden","true")
+  leading.style.setProperty("--source-height",(rows.length?boundary(rows[0]):page.height)*unit+"cqw")
+  translation.append(leading)
+  for(const [j,block] of rows.entries()){
+    const next=rows[j+1]
+    const height=(next?boundary(next):page.height)-boundary(block)
+    const row=node("div","translation-row")
+    row.style.setProperty("--source-height",Math.max(0,height)*unit+"cqw")
+    appendBlock(row,block)
+    translation.append(row)
+  }
+  return translation
+}
+for(const [i,page] of data.pages.entries()){
+  const p=i+1
+  const pair=node("section","pair")
+  pair.id="page-"+p
+  pair.setAttribute("aria-label","第 "+p+" 页")
+  const caption=node("div","page-heading")
+  caption.append(node("div",null,"第 "+p+" 页 · 原文"),node("div",null,"第 "+p+" 页 · 中文"))
+  const cols=node("div","columns")
+  cols.append(originalPage(page,p),translationPage(page,p))
+  pair.append(caption,cols)
+  reader.append(pair)
+  pageNav.add(new Option("第 "+p+" 页","page-"+p))
+}
+for(const entry of data.toc){
+  chapter.add(new Option(entry.label,entry.target))
+}
+for(const field of [pageNav,chapter]){
+  field.addEventListener("change",()=>{
+    if(field.value) document.getElementById(field.value).scrollIntoView()
+    field.value=""
+  })
+}
+const sentence=element=>element instanceof HTMLElement?element.closest("[data-sentence]")?.dataset.sentence:null
+function syncHighlight(){
+  show(hovered??focused??pinned)
+}
+reader.addEventListener("pointerover",event=>{
+  hovered=sentence(event.target)
+  syncHighlight()
+})
+reader.addEventListener("pointerout",event=>{
+  hovered=sentence(event.relatedTarget)
+  syncHighlight()
+})
+reader.addEventListener("focusin",event=>{
+  focused=sentence(event.target)
+  syncHighlight()
+})
+reader.addEventListener("focusout",event=>{
+  focused=sentence(event.relatedTarget)
+  syncHighlight()
+})
+function pin(id,isSource){
+  if(!id)return
+  pinned=pinned===id?null:id
+  syncHighlight()
+  if(pinned){
+    const selector=isSource?".translation":".original"
+    const visible=element=>{
+      const rect=element.getBoundingClientRect()
+      return rect.top>=document.querySelector("header").offsetHeight && rect.bottom<=innerHeight
+    }
+    const counterparts=highlights.get(id).filter(el=>el.closest(selector))
+    if(counterparts.length && !counterparts.some(visible)){
+      counterparts[0].scrollIntoView({block:"center",inline:"nearest"})
+    }
+  }
+}
+reader.addEventListener("click",event=>{
+  if(!getSelection()?.toString())pin(sentence(event.target),Boolean(event.target.closest?.(".original")))
+})
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    hovered=null
+    focused=null
+    pinned=null
+    syncHighlight()
+    return
+  }
+  const id=sentence(event.target)
+  if(id&&(event.key==="Enter"||event.key===" ")){
+    event.preventDefault()
+    pin(id,Boolean(event.target.closest?.(".original")))
+  }
+})
+</script>
+</body>
+</html>
